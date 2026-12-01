@@ -8,14 +8,18 @@ import { track } from "@/lib/analytics";
 export function Preferences() {
   const [dark, setDark] = useState(false);
   useEffect(() => {
-    const media = matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => {
-      setDark(media.matches);
-      document.documentElement.dataset.theme = media.matches ? "dark" : "light";
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const notice = document.querySelector<HTMLElement>(".translation-notice");
+    if (!header) return;
+    const update = () => {
+      const bottom = (notice ?? header).getBoundingClientRect().bottom + window.scrollY;
+      document.documentElement.style.setProperty("--landing-header-end", `${bottom}px`);
     };
-    apply();
-    media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    if (notice) observer.observe(notice);
+    return () => observer.disconnect();
   }, []);
   return (
     <button

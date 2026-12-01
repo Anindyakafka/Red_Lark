@@ -125,17 +125,6 @@
   font-size: clamp(1.6rem, 4vw, 3rem);
   line-height: 0.95;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #151515;
-    --ink: #f3f0e6;
-    --accent: #ff5147;
-    --accent-ink: #151515;
-    --muted: #c4c0b5;
-    --panel: #252520;
-    color-scheme: dark;
-  }
-}
 :root[data-theme="light"] {
   --paper: #f3f0e6;
   --ink: #151515;
@@ -2519,6 +2508,47 @@ body:has(.mobile-cta) main {
 /* Brand lettering is Latin in every locale; Indic copy retains its own leading. */
 html[lang] .redlark-hero h1 {
   line-height: 1;
+}
+.redlark-hero {
+  min-height: max(0px, calc(100svh - var(--landing-header-end, 160px)));
+  border-bottom: 1px solid var(--line);
+}
+.redlark-hero:not(:has(.poster-wall)) {
+  grid-template-columns: 1fr;
+}
+.redlark-hero .hero-heading {
+  justify-content: center;
+}
+.redlark-hero .hero-link {
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  text-decoration: none;
+}
+.redlark-hero .hero-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.redlark-hero .poster-wall {
+  min-height: 200px;
+  border-width: 1px;
+}
+.landing-about,
+.landing-preview {
+  border-bottom-width: 1px;
+}
+body .site-header,
+body .site-header > nav,
+body .site-header > nav > a {
+  border: 0;
+}
+body .site-header {
+  border-bottom: 1px solid var(--line);
+}
+.site-header .account-links a,
+.site-header .account-menu summary,
+.site-header .admin-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .category-grid .category-label {
   min-width: 0;

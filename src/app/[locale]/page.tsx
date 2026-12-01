@@ -42,8 +42,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <span>WORKSHOP</span>
           </h1>
           <div className="hero-ctas">
-            <NextLink prefetch={false} className="button accent" href={`/${locale}/collection/`}>
-              <UiText id="Browse collection" />
+            <NextLink prefetch={false} className="hero-link" href={`/${locale}/collection/`}>
+              <UiText id="Collection" />
             </NextLink>
             <NextLink prefetch={false} className="hero-link" href={`/${locale}/workshop/`}>
               <UiText id="Open Workshop" />
@@ -53,27 +53,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </NextLink>
           </div>
         </div>
-        <div className="poster-wall" aria-label="Featured posters from the collection">
-          {heroPosters.map((poster, index) => (
-            <NextLink
-              prefetch={false}
-              className={`wall-print wall-print-${index}`}
-              href={`/${locale}/poster/${poster.slug}/`}
-              key={poster.slug}
-              aria-label={poster.title}
-            >
-              <Image
-                src={poster.preview}
-                alt={poster.alt}
-                width={400}
-                height={566}
-                sizes="(max-width: 700px) 48vw, 25vw"
-                priority={index === 0}
-              />
-            </NextLink>
-          ))}
-          <span className="wall-caption">FROM THE COLLECTION</span>
-        </div>
+        {heroPosters.length > 0 && (
+          <div className="poster-wall" aria-label="Featured posters from the collection">
+            {heroPosters.map((poster, index) => (
+              <NextLink
+                prefetch={false}
+                className={`wall-print wall-print-${index}`}
+                href={`/${locale}/poster/${poster.slug}/`}
+                key={poster.slug}
+                aria-label={poster.title}
+              >
+                <Image
+                  src={poster.preview}
+                  alt={poster.alt}
+                  width={400}
+                  height={566}
+                  sizes="(max-width: 700px) 48vw, 25vw"
+                  priority={index === 0}
+                />
+              </NextLink>
+            ))}
+            <span className="wall-caption">FROM THE COLLECTION</span>
+          </div>
+        )}
       </section>
       <section className="prose landing-about">
         <p className="label">ABOUT</p>
@@ -91,7 +93,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </h2>
         </div>
         <Collection posters={preview} compact />
-        <NextLink prefetch={false} className="button landing-preview-link" href={`/${locale}/collection/`}>
+        <NextLink
+          prefetch={false}
+          className="button landing-preview-link"
+          href={`/${locale}/collection/`}
+        >
           <UiText id="See more" />
         </NextLink>
       </section>

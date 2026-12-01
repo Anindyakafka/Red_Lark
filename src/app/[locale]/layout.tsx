@@ -50,10 +50,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f0e6" },
-    { media: "(prefers-color-scheme: dark)", color: "#151515" },
-  ],
+  themeColor: [{ color: "#f3f0e6" }],
 };
 export default async function Layout({
   children,
