@@ -2509,6 +2509,13 @@ body:has(.mobile-cta) main {
 html[lang] .redlark-hero h1 {
   line-height: 1;
 }
+html[lang] .redlark-hero h1:lang(bn) {
+  font-family: var(--font-indic);
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1.25;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
 .redlark-hero {
   min-height: max(0px, calc(100svh - var(--landing-header-end, 160px)));
   border-bottom: 1px solid var(--line);

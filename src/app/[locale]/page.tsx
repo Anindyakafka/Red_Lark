@@ -3,6 +3,7 @@ import NextLink from "next/link";
 import { Collection } from "@/components/archive";
 import { UiText } from "@/i18n/client";
 import { isLocale } from "@/i18n/config";
+import { localeMessages } from "@/i18n/messages";
 import { localizeMetadata } from "@/i18n/metadata";
 import { publicPosters } from "@/lib/catalog";
 import { landingCopy } from "@/lib/landing-copy";
@@ -24,6 +25,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const language = (await params).locale;
   const locale = isLocale(language) ? language : "en";
   const copy = landingCopy(locale);
+  const { strings } = localeMessages(locale);
+  const { strings: english } = localeMessages("en");
   const heroPosters = heroPosterSlugs.flatMap((slug) => {
     const poster = publicPosters.find((item) => item.slug === slug && !item.placeholder);
     return poster ? [poster] : [];
@@ -36,10 +39,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <section className="redlark-hero">
         <div className="hero-heading">
-          <h1>
-            <UiText id="hero.name" />
+          <h1 lang={strings["hero.name"] && strings["hero.workshop"] ? locale : "en"}>
+            {strings["hero.name"] ?? english["hero.name"]}
             <br />
-            <span><UiText id="hero.workshop" /></span>
+            <span>{strings["hero.workshop"] ?? english["hero.workshop"]}</span>
           </h1>
           <div className="hero-ctas">
             <NextLink prefetch={false} className="hero-link" href={`/${locale}/collection/`}>

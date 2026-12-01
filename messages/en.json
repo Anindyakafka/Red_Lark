@@ -2,6 +2,8 @@
   "locale": "en",
   "reviewed": true,
   "strings": {
+    "hero.name": "RED LARK",
+    "hero.workshop": "WORKSHOP",
     "Collection": "Collection",
     "Categories": "Categories",
     "Artists": "Artists",
