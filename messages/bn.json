@@ -2,6 +2,8 @@
   "locale": "bn",
   "reviewed": false,
   "strings": {
+    "hero.name": "রেড লার্ক",
+    "hero.workshop": "ওয়ার্কশপ",
     "Collection": "সংগ্রহ",
     "Categories": "বিভাগসমূহ",
     "Artists": "শিল্পী",

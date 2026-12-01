@@ -37,9 +37,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className="redlark-hero">
         <div className="hero-heading">
           <h1>
-            RED LARK
+            <UiText id="hero.name" />
             <br />
-            <span>WORKSHOP</span>
+            <span><UiText id="hero.workshop" /></span>
           </h1>
           <div className="hero-ctas">
             <NextLink prefetch={false} className="hero-link" href={`/${locale}/collection/`}>
